@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk 2020 - Terminal de Personagens</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="cyber-theme">
+    <div class="scanline"></div>
+    <div class="noise"></div>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="dashboard-active">
+        <header class="main-header">
+            <div class="glitch-wrapper">
+                <h1 class="glitch" data-text="TERMINAL NC">TERMINAL NC</h1>
+            </div>
+            <p class="subtitle">BANCO DE DADOS DE OPERATIVOS - NIGHT CITY</p>
+        </header>
+        
+        <div class="dashboard-controls">
+            <button id="new-char-btn" class="special-btn">+ NOVO OPERATIVO</button>
+        </div>
+
+        <div id="char-list" class="char-grid">
+            <!-- Character cards will be injected here -->
+        </div>
+    </section>
+
+    <!-- CHARACTER SHEET SECTION -->
+    <section id="char-sheet" style="display: none;">
+        <header class="main-header mini">
+            <button id="back-to-dash" class="back-btn">← VOLTAR AO TERMINAL</button>
+            <div class="char-basic-info">
+                <div class="input-group">
+                    <label>NOME</label>
+                    <input type="text" id="char-name" placeholder="NOME DO PERSONAGEM">
+                </div>
+                <div class="input-group">
+                    <label>PAPEL</label>
+                    <select id="char-role">
+                        <option value="solo">Solo</option>
+                        <option value="roqueiro">Roqueiro</option>
+                        <option value="netrunner">Netrunner</option>
+                        <option value="tecnico">Técnico</option>
+                        <option value="nomade">Nômade</option>
+                        <option value="atravessador">Atravessador</option>
+                        <option value="policia">Polícia</option>
+                        <option value="corporativo">Corporativo</option>
+                        <option value="midia">Mídia</option>
+                        <option value="tecnomedico">Tecnomédico</option>
+                    </select>
+                </div>
+                <div class="input-group" style="position:relative;">
+                    <label>EURODÓLAR/EDINHOS</label>
+                    <div style="display:flex; align-items:center;">
+                        <span style="color:var(--yellow); font-weight:bold; margin-right:5px; font-size:1.1rem;">€$</span>
+                        <input type="number" id="char-pts" value="0" style="flex:1;">
+                    </div>
+                </div>
+                <div class="input-group health-tracker-group" style="text-align:center;">
+                    <label style="color:var(--red); text-shadow:0 0 5px var(--red); display:block; padding-bottom:5px;">VIDA</label>
+                    <div style="display:flex; align-items:center; gap:5px; justify-content:center;">
+                        <input type="number" id="char-current-hp" value="0" style="width:45px; text-align:center; color:var(--red); border-color:var(--red); font-weight:bold; font-size:1.1rem; padding:0;">
+                        <span style="color:#666; font-size:1.2rem;">/</span>
+                        <span id="max-hp-val" style="color:var(--red); font-weight:bold; font-size:1.1rem; width:25px; text-align:left;">0</span>
+                    </div>
+                    <div id="heart-container" style="display:flex; gap:3px; justify-content:center; margin-top:5px; color:var(--red); text-shadow:0 0 8px var(--red);">
+                        <span class="heart"><svg viewBox="0 0 11 10" width="16" height="15" style="shape-rendering:crispEdges; transition:all 0.3s;"><path fill="currentColor" d="M2 0 h2 v1 h-2 z M7 0 h2 v1 h-2 z M1 1 h4 v1 h-4 z M6 1 h4 v1 h-4 z M0 2 h11 v3 h-11 z M1 5 h9 v1 h-9 z M2 6 h7 v1 h-7 z M3 7 h5 v1 h-5 z M4 8 h3 v1 h-3 z M5 9 h1 v1 h-1 z"/></svg></span>
+                        <span class="heart"><svg viewBox="0 0 11 10" width="16" height="15" style="shape-rendering:crispEdges; transition:all 0.3s;"><path fill="currentColor" d="M2 0 h2 v1 h-2 z M7 0 h2 v1 h-2 z M1 1 h4 v1 h-4 z M6 1 h4 v1 h-4 z M0 2 h11 v3 h-11 z M1 5 h9 v1 h-9 z M2 6 h7 v1 h-7 z M3 7 h5 v1 h-5 z M4 8 h3 v1 h-3 z M5 9 h1 v1 h-1 z"/></svg></span>
+                        <span class="heart"><svg viewBox="0 0 11 10" width="16" height="15" style="shape-rendering:crispEdges; transition:all 0.3s;"><path fill="currentColor" d="M2 0 h2 v1 h-2 z M7 0 h2 v1 h-2 z M1 1 h4 v1 h-4 z M6 1 h4 v1 h-4 z M0 2 h11 v3 h-11 z M1 5 h9 v1 h-9 z M2 6 h7 v1 h-7 z M3 7 h5 v1 h-5 z M4 8 h3 v1 h-3 z M5 9 h1 v1 h-1 z"/></svg></span>
+                        <span class="heart"><svg viewBox="0 0 11 10" width="16" height="15" style="shape-rendering:crispEdges; transition:all 0.3s;"><path fill="currentColor" d="M2 0 h2 v1 h-2 z M7 0 h2 v1 h-2 z M1 1 h4 v1 h-4 z M6 1 h4 v1 h-4 z M0 2 h11 v3 h-11 z M1 5 h9 v1 h-9 z M2 6 h7 v1 h-7 z M3 7 h5 v1 h-5 z M4 8 h3 v1 h-3 z M5 9 h1 v1 h-1 z"/></svg></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="tab-stats">PERSONAGEM</button>
+            <button class="tab-btn" data-tab="tab-gear">EQUIPAMENTO & VIDA</button>
+            <button class="tab-btn" data-tab="tab-cyberware">IMPLANTES CIBERNÉTICOS</button>
+        </nav>
+
+        <main class="content-wrapper">
+            <!-- TAB 1: PERSONAGEM -->
+            <section id="tab-stats" class="tab-content active">
+                <div class="grid-layout">
+                    <!-- IMAGE & STATS -->
+                    <div class="section stats-container">
+                        <div class="image-upload-container">
+                            <div id="image-preview" class="image-preview">
+                                <span>SEM IMAGEM</span>
+                            </div>
+                            <input type="file" id="char-image-input" accept="image/*" hidden>
+                            <button type="button" class="add-row-btn" onclick="document.getElementById('char-image-input').click()">UPLOAD FOTO</button>
+                        </div>
+
+                        <div id="dice-roller-container" class="dice-roller-container">
+                            <button id="roll-attributes-btn" class="special-btn full-width">GERAR ATRIBUTOS (9d10)</button>
+                            <div id="dice-pool-panel" class="dice-pool-panel" style="display: none;">
+                                <div class="dice-pool-header">POOL DE DADOS</div>
+                                <div id="dice-pool" class="dice-pool">
+                                    <!-- Dice values injected here -->
+                                </div>
+                                <p class="dice-pool-hint">Preencha os atributos abaixo com estes valores.</p>
+                            </div>
+                        </div>
+
+                        <h2 class="section-title">ATRIBUTOS</h2>
+                        <div class="stats-grid">
+                            <div class="stat-box"><label>INT</label><input type="number" id="stat-int" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>REF</label><input type="number" id="stat-ref" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>TEC</label><input type="number" id="stat-tec" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>AuCon</label><input type="number" id="stat-cool" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>ATR</label><input type="number" id="stat-attr" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>SOR</label><input type="number" id="stat-luck" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>MOV</label><input type="number" id="stat-ma" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>TCO</label><input type="number" id="stat-body" class="stat-input" value="0"></div>
+                            <div class="stat-box"><label>EMP</label><input type="number" id="stat-emp" class="stat-input" value="0"></div>
+                        </div>
+                        <div class="derived-stats">
+                            <div class="stat-box"><label>Saltar</label><span id="derived-jump">0</span>m</div>
+                            <div class="stat-box"><label>Correr</label><span id="derived-run">0</span>m</div>
+                            <div class="stat-box"><label>Levantar</label><span id="derived-lift">0</span>kg</div>
+                        </div>
+                    </div>
+
+                    <!-- ARMOR & HEALTH -->
+                    <div class="section health-armor">
+                        <h2 class="section-title">COMBATE & VITALIDADE</h2>
+                        <div class="armor-grid">
+                            <table>
+                                <thead><tr><th>Local</th><th>PB</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Cabeça (1)</td><td><input type="number" id="armor-head" value="0"></td></tr>
+                                    <tr><td>Torso (2-4)</td><td><input type="number" id="armor-torso" value="0"></td></tr>
+                                    <tr><td>Braço D (5)</td><td><input type="number" id="armor-rarm" value="0"></td></tr>
+                                    <tr><td>Braço E (6)</td><td><input type="number" id="armor-larm" value="0"></td></tr>
+                                    <tr><td>Perna D (7-8)</td><td><input type="number" id="armor-rleg" value="0"></td></tr>
+                                    <tr><td>Perna E (9-0)</td><td><input type="number" id="armor-lleg" value="0"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="hp-section">
+                            <h3>Estados de Vitalidade</h3>
+                            <div class="hp-track">
+                                <div class="hp-box"><label>LEVE</label><input type="checkbox" id="hp-light"></div>
+                                <div class="hp-box"><label>GRAVE</label><input type="checkbox" id="hp-serious"></div>
+                                <div class="hp-box"><label>CRÍTICO</label><input type="checkbox" id="hp-critical"></div>
+                                <div class="hp-box"><label>MORTAL 0</label><input type="checkbox" id="hp-m0"></div>
+                                <div class="hp-box"><label>MORTAL 1</label><input type="checkbox" id="hp-m1"></div>
+                            </div>
+                            <div class="mtc-box"><label>MTC:</label><input type="number" id="stat-btm" value="0" readonly title="Calculado automaticamente via TCO"></div>
+                            <div class="mtc-box"><label>VIT:</label><input type="number" id="stat-vit" value="0" readonly title="Igual ao TCO"></div>
+                        </div>
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--neon-blue); display: flex; gap: 15px; flex-wrap: wrap;">
+                            <div class="input-group" style="flex: 1; min-width: 120px;">
+                                <label>REP</label>
+                                <input type="number" id="char-rep" value="0">
+                            </div>
+                            <div class="input-group" style="flex: 1; min-width: 120px;">
+                                <label>PE ATUAIS</label>
+                                <input type="number" id="char-hum" value="0">
+                            </div>
+                            <div class="input-group" style="flex: 1; min-width: 120px;">
+                                <label>HUMANIDADE</label>
+                                <input type="number" id="char-him" value="100" readonly title="Calculado automaticamente: EMPx10 - PH">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ALL SKILLS -->
+                    <div class="section skills-section full-width">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--neon-blue); padding-bottom: 5px; margin-bottom: 15px;">
+                            <h2 class="section-title" style="border: none; margin: 0; padding: 0;">PERÍCIAS TOTAIS</h2>
+                            <div class="skill-points-tracker" style="font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink);">
+                                PONTOS DISPONÍVEIS: <span id="available-skill-points">40</span> / 40 <span id="available-skill-points-pe-extra" style="display:none;"></span>
+                            </div>
+                        </div>
+                        <div class="skills-grid-all">
+                            <!-- Skill categories will be grouped by color/block -->
+                            <div class="skill-group">
+                                <h3>HABILIDADES ESPECIAIS</h3>
+                                <div class="skill-item"><label>Autoridade</label><input type="number" id="skill-auth"></div>
+                                <div class="skill-item"><label>Liderança Carismática</label><input type="number" id="skill-char"></div>
+                                <div class="skill-item"><label>Noção de Combate</label><input type="number" id="skill-comb"></div>
+                                <div class="skill-item"><label>Credibilidade</label><input type="number" id="skill-cred"></div>
+                                <div class="skill-item"><label>Família</label><input type="number" id="skill-fam"></div>
+                                <div class="skill-item"><label>Interface</label><input type="number" id="skill-intf"></div>
+                                <div class="skill-item"><label>Reparos Improv.</label><input type="number" id="skill-rep"></div>
+                                <div class="skill-item"><label>Tecnologia Médica</label><input type="number" id="skill-med"></div>
+                                <div class="skill-item"><label>Recursos</label><input type="number" id="skill-res"></div>
+                                <div class="skill-item"><label>Negociar</label><input type="number" id="skill-neg"></div>
+                                <h3>ATRATIVIDADE</h3>
+                                <div class="skill-item"><label>Cuidados Pessoais</label><input type="number" id="skill-cuid"></div>
+                                <div class="skill-item"><label>Estilo</label><input type="number" id="skill-est"></div>
+                                <h3>TIPO CORPORAL</h3>
+                                <div class="skill-item"><label>Resistência</label><input type="number" id="skill-resi"></div>
+                                <div class="skill-item"><label>Feitos de Força</label><input type="number" id="skill-fort"></div>
+                                <div class="skill-item"><label>Natação</label><input type="number" id="skill-nat"></div>
+                                <h3>Auto-Controle</h3>
+                                <div class="skill-item"><label>Interrogatório</label><input type="number" id="skill-intg"></div>
+                                <div class="skill-item"><label>Intimidação</label><input type="number" id="skill-intm"></div>
+                                <div class="skill-item"><label>Oratória</label><input type="number" id="skill-ora"></div>
+                                <div class="skill-item"><label>Resistência Tortura/Drogas</label><input type="number" id="skill-tor"></div>
+                                <div class="skill-item"><label>Manha</label><input type="number" id="skill-man"></div>
+                                <h3>Empatia</h3>
+                                <div class="skill-item"><label>Percepção</label><input type="number" id="skill-perc"></div>
+                                <div class="skill-item"><label>Entrevista</label><input type="number" id="skill-ent"></div>
+                                <div class="skill-item"><label>Liderança</label><input type="number" id="skill-lid"></div>
+                                <div class="skill-item"><label>Sedução</label><input type="number" id="skill-sed"></div>
+                                <div class="skill-item"><label>Trato Social</label><input type="number" id="skill-soc"></div>
+                                <div class="skill-item"><label>Persuasão e Lábia</label><input type="number" id="skill-pers"></div>
+                                <div class="skill-item"><label>Atuação</label><input type="number" id="skill-atu"></div>
+                            </div>
+                            <div class="skill-group">
+                                <h3>INTELIGÊNCIA</h3>
+                                <div class="skill-item"><label>Contabilidade</label><input type="number" id="skill-cont"></div>
+                                <div class="skill-item"><label>Antropologia</label><input type="number" id="skill-ant"></div>
+                                <div class="skill-item"><label>Atenção/Notar</label><input type="number" id="skill-not"></div>
+                                <div class="skill-item"><label>Biologia</label><input type="number" id="skill-bio"></div>
+                                <div class="skill-item"><label>Botânica</label><input type="number" id="skill-bot"></div>
+                                <div class="skill-item"><label>Química</label><input type="number" id="skill-qui"></div>
+                                <div class="skill-item"><label>Composição</label><input type="number" id="skill-comp"></div>
+                                <div class="skill-item"><label>Diagnose</label><input type="number" id="skill-diag"></div>
+                                <div class="skill-item"><label>Educação e Cultura Geral</label><input type="number" id="skill-edu"></div>
+                                <div class="skill-item"><label>Especialista</label><input type="number" id="skill-esp"></div>
+                                <div class="skill-item"><label>Jogo</label><input type="number" id="skill-jog"></div>
+                                <div class="skill-item"><label>Geologia</label><input type="number" id="skill-geo"></div>
+                                <div class="skill-item"><label>Esconder/Evadir</label><input type="number" id="skill-esc"></div>
+                                <div class="skill-item"><label>História</label><input type="number" id="skill-hist"></div>
+                                <div class="skill-item"><label>Idioma</label><input type="number" id="skill-idi"></div>
+                                <div class="skill-item"><label>Pesquisa em Biblioteca</label><input type="number" id="skill-pes"></div>
+                                <div class="skill-item"><label>Matemática</label><input type="number" id="skill-mat"></div>
+                                <div class="skill-item"><label>Física</label><input type="number" id="skill-fis"></div>
+                                <div class="skill-item"><label>Programação</label><input type="number" id="skill-prog"></div>
+                                <div class="skill-item"><label>Sombra/Rastreamento </label><input type="number" id="skill-sob"></div>
+                                <div class="skill-item"><label>Mercado de Ações </label><input type="number" id="skill-mer"></div>
+                                <div class="skill-item"><label>Conhecimento de Sistemas</label><input type="number" id="skill-sis"></div>
+                                <div class="skill-item"><label>Pedagogia</label><input type="number" id="skill-ped"></div>
+                                <div class="skill-item"><label>Sobrevivência</label><input type="number" id="skill-srv"></div>
+                                <div class="skill-item"><label>Zoologia</label><input type="number" id="skill-zoo"></div>
+                            </div>
+                            <div class="skill-group">
+                                <h3>REFLEXOS</h3>
+                                <div class="skill-item"><label>Arqueirismo</label><input type="number" id="skill-arq"></div>
+                                <div class="skill-item"><label>Atletismo</label><input type="number" id="skill-atl"></div>
+                                <div class="skill-item"><label>Briga</label><input type="number" id="skill-bri"></div>
+                                <div class="skill-item"><label>Dança</label><input type="number" id="skill-dan"></div>
+                                <div class="skill-item"><label>Esquivar/Escapar</label><input type="number" id="skill-esq"></div>
+                                <div class="skill-item"><label>Condução</label><input type="number" id="skill-cond"></div>
+                                <div class="skill-item"><label>Esgrima</label><input type="number" id="skill-esgr"></div>
+                                <div class="skill-item"><label>Armas Curtas</label><input type="number" id="skill-curt"></div>
+                                <div class="skill-item"><label>Armas Pesadas</label><input type="number" id="skill-pesa"></div>
+                                <div class="skill-item"><label>Artes Marciais</label><input type="number" id="skill-art"></div>
+                                <div class="skill-item"><label>Luta Greco-Romana</label><input type="number" id="skill-lgr"></div>
+                                <div class="skill-item"><label>Armas Brancas</label><input type="number" id="skill-bran"></div>
+                                <div class="skill-item"><label>Motocicleta</label><input type="number" id="skill-moto"></div>
+                                <div class="skill-item"><label>Op. de Maquinaria Pesada</label><input type="number" id="skill-maq"></div>
+                                <div class="skill-item"><label>Pilotagem de Giro</label><input type="number" id="skill-gir"></div>
+                                <div class="skill-item"><label>Pilotagem de Asa Fixa</label><input type="number" id="skill-asa"></div>
+                                <div class="skill-item"><label>Pilotagem de Dirigíve</label><input type="number" id="skill-dir"></div>
+                                <div class="skill-item"><label>Pilotagem de Veíc.Imp.Vet.</label><input type="number" id="skill-vet"></div>
+                                <div class="skill-item"><label>Fuzil</label><input type="number" id="skill-fuz"></div>
+                                <div class="skill-item"><label>Furtividade</label><input type="number" id="skill-furt"></div>
+                                <div class="skill-item"><label>Submetralh.</label><input type="number" id="skill-sub"></div>
+                            </div>
+                            <div class="skill-group">
+                                <h3>TÉCNICA</h3>
+                                <div class="skill-item"><label>AeroTec</label><input type="number" id="skill-aero"></div>
+                                <div class="skill-item"><label>AVTec</label><input type="number" id="skill-avt"></div>
+                                <div class="skill-item"><label>Tecnologia Básica</label><input type="number" id="skill-bas"></div>
+                                <div class="skill-item"><label>Op. de Tanques Criogênicos</label><input type="number" id="skill-crio"></div>
+                                <div class="skill-item"><label>Projeto de Cibertermin</label><input type="number" id="skill-term"></div>
+                                <div class="skill-item"><label>Cibertecnologia</label><input type="number" id="skill-cib"></div>
+                                <div class="skill-item"><label>Demolições</label><input type="number" id="skill-dem"></div>
+                                <div class="skill-item"><label>Disfarce</label><input type="number" id="skill-dis"></div>
+                                <div class="skill-item"><label>Eletrônica</label><input type="number" id="skill-ele"></div>
+                                <div class="skill-item"><label>Segurança Eletrônica</label><input type="number" id="skill-sele"></div>
+                                <div class="skill-item"><label>Primeiros Socorros</label><input type="number" id="skill-pri"></div>
+                                <div class="skill-item"><label>Falsificação</label><input type="number" id="skill-fals"></div>
+                                <div class="skill-item"><label>Gito Tec</label><input type="number" id="skill-git"></div>
+                                <div class="skill-item"><label>Pintura e Desenho</label><input type="number" id="skill-pin"></div>
+                                <div class="skill-item"><label>Fotografia e Filmagem</label><input type="number" id="skill-fot"></div>
+                                <div class="skill-item"><label>Medicamentos</label><input type="number" id="skill-medc"></div>
+                                <div class="skill-item"><label>Arrombamento</label><input type="number" id="skill-arro"></div>
+                                <div class="skill-item"><label>Punga</label><input type="number" id="skill-pun"></div>
+                                <div class="skill-item"><label>Tocar Instrumento</label><input type="number" id="skill-toc"></div>
+                                <div class="skill-item"><label>Armeiro</label><input type="number" id="skill-arm"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- TAB 2: GEAR -->
+            <section id="tab-gear" class="tab-content">
+                <!-- Similar grid layout for gear, weapons, lifepath -->
+                <div class="grid-layout">
+                    <div class="section lifepath full-width">
+                        <h2 class="section-title">FLUXOVIDA (LIFEPATH)</h2>
+                        <div class="lifepath-container">
+                            <!-- ESTILO E ORIGEM -->
+                            <div class="lp-sub-section">
+                                <h3>Estilo e Origem</h3>
+                                <div class="lp-grid">
+                                    <div class="input-group"><label>VESTUÁRIO</label><input type="text" id="lp-style-cloth"></div>
+                                    <div class="input-group"><label>CABELO</label><input type="text" id="lp-style-hair"></div>
+                                    <div class="input-group"><label>MARCAS</label><input type="text" id="lp-style-marks"></div>
+                                    <div class="input-group"><label>ETNIA</label><input type="text" id="lp-origin-eth"></div>
+                                    <div class="input-group"><label>IDIOMA</label><input type="text" id="lp-origin-lang"></div>
+                                    <div class="input-group lp-siblings">
+                                        <label>IRMÃOS</label>
+                                        <div class="siblings-inputs">
+                                            <span>♂</span><input type="number" id="lp-sib-m" min="0">
+                                            <span>♀</span><input type="number" id="lp-sib-f" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MOTIVAÇÕES -->
+                            <div class="lp-sub-section">
+                                <h3>Motivações</h3>
+                                <div class="lp-grid motivations">
+                                    <div class="input-group"><label>PERSONALIDADE</label><input type="text" id="lp-mot-pers"></div>
+                                    <div class="input-group"><label>PESSOA QUE MAIS VALORIZA</label><input type="text" id="lp-mot-person"></div>
+                                    <div class="input-group"><label>O QUE MAIS VALORIZA</label><input type="text" id="lp-mot-val"></div>
+                                    <div class="input-group"><label>OPINIÃO SOBRE AS PESSOAS</label><input type="text" id="lp-mot-opinion"></div>
+                                    <div class="input-group"><label>OBJETO QUE MAIS VALORIZA</label><input type="text" id="lp-mot-obj"></div>
+                                </div>
+                            </div>
+
+                            <!-- ANTECEDENTE FAMILIAR -->
+                            <div class="lp-sub-section">
+                                <h3>Antecedente Familiar</h3>
+                                <textarea id="lp-family" class="small-area" placeholder="Escreva livremente sobre sua família..."></textarea>
+                            </div>
+
+                            <!-- ACONTECIMENTOS -->
+                            <div class="lp-sub-section">
+                                <h3>Acontecimentos (16+ anos)</h3>
+                                <p class="sub-label">Um acontecimento para cada ano que supere os 16</p>
+                                <table class="cyber-table">
+                                    <thead><tr><th>Data/Idade</th><th>Acontecimento</th><th></th></tr></thead>
+                                    <tbody id="lp-events-list"></tbody>
+                                </table>
+                                <button class="add-row-btn" data-target="lp-events-list">+ ADICIONAR ANO</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section weapons full-width">
+                        <h2 class="section-title">ARMAS</h2>
+                        <div class="weapons-controls" style="margin-bottom: 15px; padding: 10px; background: rgba(0,255,255,0.05); border: 1px solid rgba(0,255,255,0.3); border-radius: 5px;">
+                            <div class="weapons-selector-grid" style="display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 10px; align-items: end;">
+                                <div class="input-group">
+                                    <label>TIPO DE ARMA</label>
+                                    <select id="weapon-type-selector" style="padding: 8px;">
+                                        <option value="">-- Selecionar Tipo --</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>SELECIONAR ARMA</label>
+                                    <select id="weapon-name-selector" style="padding: 8px;" disabled>
+                                        <option value="">-- Escolha um tipo primeiro --</option>
+                                    </select>
+                                </div>
+                                <button id="add-selected-weapon-btn" class="special-btn" style="height: fit-content;" disabled>+ ADICIONAR SELEÇÃO</button>
+                                <button class="add-row-btn" data-target="weapons-list">+ MANUAL</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="cyber-table">
+                                <thead><tr><th style="width:40px;">Img</th><th>Nome</th><th>Tipo</th><th>Prec.</th><th>Ocult.</th><th>Disp.</th><th>Dano</th><th># Tiros</th><th>CdT</th><th>Confi.</th><th></th></tr></thead>
+                                <tbody id="weapons-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="section cyberware-bonuses full-width" style="margin-top: 20px;">
+                        <h2 class="section-title">HABILIDADES EXTRAS (CIBERNÉTICA)</h2>
+                        <div class="table-responsive">
+                            <table class="cyber-table">
+                                <thead><tr><th>Implante</th><th>Efeitos mecânicos</th><th>Skills</th></tr></thead>
+                                <tbody id="cyberware-bonus-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="section equipment full-width">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--neon-blue); padding-bottom: 5px; margin-bottom: 15px;">
+                            <h2 class="section-title" style="border: none; margin: 0; padding: 0;">EQUIPAMENTO</h2>
+                            <div class="weight-tracker" style="font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--neon-blue); text-shadow: 0 0 5px var(--neon-blue);">
+                                PESO CARREGADO: <span id="current-weight">0</span> / <span id="max-weight">0</span> kg
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="cyber-table">
+                                <thead><tr><th style="width:40px;">Img</th><th>Item</th><th>Tipo/Preço</th><th>Qtd.</th><th>Peso(kg)</th><th></th></tr></thead>
+                                <tbody id="gear-list"></tbody>
+                            </table>
+                        </div>
+                        <button class="add-row-btn" data-target="gear-list">+ ADICIONAR ITEM</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: NETRUNNING (HIDDEN - Used for Cabeça implant panel) -->
+            <section id="tab-net" class="tab-content" style="display: none;">
+                <div class="section netrunner-deck">
+                    <h2 class="section-title">FICHA DE CIBERTERMINAL</h2>
+                    
+                    <div class="deck-header" style="display:flex; gap:1rem; margin-bottom: 1rem;">
+                        <div class="input-group" style="flex:2;">
+                            <label>MODELO</label>
+                            <input type="text" id="deck-model" placeholder="Espaço para escrita">
+                        </div>
+                        <div class="input-group" style="flex:1;">
+                            <label># DE CPU (1 a 4)</label>
+                            <input type="number" id="deck-cpu" min="1" max="4" value="1">
+                        </div>
+                    </div>
+
+                    <div class="deck-type-group" style="margin-bottom: 1rem; border: 1px solid #333; padding: 10px; background: rgba(0,0,0,0.5);">
+                        <label style="font-size:0.75rem; color:#888; text-transform:uppercase; margin-bottom:0.5rem; display:block;">TIPO DO CIBERTERMINAL</label>
+                        <div style="display:flex; flex-wrap:wrap; gap:1.5rem; color:var(--text-color);">
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-type" value="Celular"> Celular</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-type" value="Portátil"> Portátil</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-type" value="de Combate"> de Combate</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-type" value="no Cibermembro"> no Cibermembro</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-type" value="Padrão" checked> Padrão</label>
+                        </div>
+                    </div>
+
+                    <div class="deck-periph-group" style="margin-bottom: 1rem; border: 1px solid #333; padding: 10px; background: rgba(0,0,0,0.5);">
+                        <label style="font-size:0.75rem; color:#888; text-transform:uppercase; margin-bottom:0.5rem; display:block;">PERIFÉRICOS EXTRAS</label>
+                        <div style="display:flex; flex-wrap:wrap; gap:1.5rem; color:var(--text-color);">
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Nenhum" checked> Nenhum</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Todos"> Todos</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Teclado"> Teclado</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Monitor"> Monitor</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Impressora"> Impressora</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Leitor de Chip"> Leitor de Chip</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Caixa de Voz"> Caixa de Voz</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Scanner"> Scanner</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="deck-periph" value="Chips Extra"> Chips Extra</label>
+                        </div>
+                    </div>
+
+                    <div class="deck-stats-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:1rem; margin-bottom: 1rem;">
+                        <div class="input-group">
+                            <label>PREÇO TOTAL</label>
+                            <input type="number" id="deck-price" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label>FORÇA MURO DE DADOS</label>
+                            <input type="number" id="deck-datawall" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label>PORTÃO DE ACESSO (1-10)</label>
+                            <input type="number" id="deck-gateway" min="1" max="10" value="1">
+                        </div>
+                        <div class="input-group">
+                            <label>VELOCIDADE</label>
+                            <input type="number" id="deck-speed" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label>MEMÓRIA</label>
+                            <input type="number" id="deck-memory" value="0">
+                        </div>
+                    </div>
+
+                    <div class="section programs full-width" style="margin-top: 1rem; padding: 0;">
+                        <h3 class="section-title" style="font-size:1rem; border:none; margin-bottom: 0.5rem; padding-left: 10px;">PROGRAMAS INSTALADOS</h3>
+                        <div class="table-responsive" style="margin-bottom:0; border:none;">
+                            <table class="cyber-table">
+                                <thead><tr><th style="width:40px;">Img</th><th>Nome</th><th>Tipo</th><th>UM</th><th>Força</th><th>Preço</th><th></th></tr></thead>
+                                <tbody id="programs-list"></tbody>
+                            </table>
+                        </div>
+                        <button class="add-row-btn" data-target="programs-list" style="margin-left:10px; margin-bottom: 10px;">+ ADICIONAR PROGRAMA</button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
+                        <button id="hack-btn" class="special-btn" style="font-size: 1.5rem; padding: 1rem 3rem; border-color: var(--cyan); box-shadow: 0 0 15px var(--cyan); color: #fff; width:100%;">[ HACKEAR SISTEMA ]</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: IMPLANTES CIBERNÉTICOS -->
+            <section id="tab-cyberware" class="tab-content">
+
+                <div class="cyber-implants-layout">
+                    <!-- BODY SKELETON -->
+                    <div class="body-skeleton-panel">
+                        <h2 class="section-title">ESQUELETO CIBERNÉTICO</h2>
+                        <p class="skeleton-hint">Clique em uma parte do corpo para ver os implantes instalados.</p>
+                        <div style="padding: 10px; background: rgba(0, 255, 0, 0.1); border-left: 2px solid #00ff00; margin-bottom: 10px; border-radius: 3px;">
+                            <p id="cyberware-body-part-status" style="margin: 0; color: #888; font-size: 0.9em;">👆 Clique em uma parte do corpo para começar</p>
+                        </div>
+                        <div class="body-svg-wrapper">
+                            <div id="body-skeleton-overlay">
+                                <img id="body-skeleton-img" src="skeleton.png" alt="Esqueleto cibernético">
+
+                                <!-- ÁREAS CLICÁVEIS (percentuais aproximados) -->
+                                <div class="body-part" data-part="cabeca" data-label="Cabeça" style="left:30.2%; top:1.5%; width:39.0%; height:13.0%; border-radius:50%;"></div>
+                                <div class="body-part" data-part="olho-direito" data-label="Olho Direito" style="left:38%; top:5.5%; width:12.0%; height:5.2%; border-radius:50%;"></div>
+                                <div class="body-part" data-part="olho-esquerdo" data-label="Olho Esquerdo" style="left:50%; top:5.5%; width:12.0%; height:5.2%; border-radius:50%;"></div>
+                                <div class="body-part" data-part="torax" data-label="Tórax" style="left:31.8%; top:17.2%; width:37.0%; height:25.5%; border-radius:10px;"></div>
+                                <div class="body-part" data-part="braco-direito" data-label="Braço Direito" style="left:13.2%; top:18%; width:18%; height:18%; border-radius:10px;"></div>
+                                <div class="body-part" data-part="mao-direita" data-label="Mão Direita" style="left:-2%; top:49.5%; width:25.0%; height:8.6%; border-radius:10px;"></div>
+                                <div class="body-part" data-part="braco-esquerdo" data-label="Braço Esquerdo" style="left:68.8%; top:18%; width:18%; height:18%; border-radius:10px;"></div>
+                                <div class="body-part" data-part="mao-esquerda" data-label="Mão Esquerda" style="left:78%; top:49.5%; width:25.0%; height:8.6%; border-radius:10px;"></div>
+                                <div class="body-part" data-part="perna-direita" data-label="Perna Direita" style="left:29.6%; top:48.8%; width:20.0%; height:28.0%; border-radius:12px;"></div>
+                                <div class="body-part" data-part="perna-esquerda" data-label="Perna Esquerda" style="left:50.6%; top:48.8%; width:20.0%; height:28.0%; border-radius:12px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IMPLANT DETAIL PANEL -->
+                    <div class="implant-detail-panel">
+                        <div class="implant-panel-header">
+                            <h2 class="section-title" id="selected-part-title">SELECIONE UMA PARTE</h2>
+                            <button class="add-row-btn" id="add-implant-btn" style="display:none">+ ADICIONAR IMPLANTE</button>
+                        </div>
+                        <p class="skeleton-hint" id="implant-panel-hint">Clique em uma parte do corpo no esqueleto para ver e gerenciar os implantes cibernéticos instalados nela.</p>
+                        <!-- SELETOR DE CIBERNÉTICAS POR PARTE -->
+                        <div id="implant-selector-container" style="display:none; margin-bottom: 20px; padding: 15px; background: rgba(0,255,255,0.05); border: 1px solid rgba(0,255,255,0.3); border-radius: 5px;">
+                            <h3 style="margin-top: 0; margin-bottom: 15px;">INSTALAR CIBERNÉTICA</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end;">
+                                <div class="input-group">
+                                    <label>CIBERNÉTICA DISPONÍVEL</label>
+                                    <select id="cyberware-name-selector" style="padding: 8px;">
+                                        <option value="">-- Carregando --</option>
+                                    </select>
+                                </div>
+                                <button id="add-selected-cyberware-btn" class="special-btn" style="height: fit-content;" disabled>+ INSTALAR</button>
+                            </div>
+                            <p id="cyberware-description" style="margin-top: 10px; font-size: 0.9em; color: #0f0; background: rgba(0,255,0,0.05); padding: 10px; border-radius: 3px; display:none;"></p>
+                        </div>
+
+                        <div id="implant-list-container" style="display:none">
+                            <table class="cyber-table implant-table">
+                                <thead>
+                                    <tr>
+                                        <th>Implante</th>
+                                        <th>Descrição</th>
+                                        <th>PH</th>
+                                        <th>Preço (€$)</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="implant-list-body">
+                                </tbody>
+                            </table>
+                            <div id="implant-empty-msg" class="implant-empty" style="display:none">Nenhum implante instalado nesta parte.</div>
+                        </div>
+                        <!-- TOTAL PH -->
+                        <div class="implant-totals" id="implant-totals" style="display:none">
+                            <span>CUSTO TOTAL DE HUMANIDADE (PH):</span>
+                            <span id="total-ph-val" class="ph-value">0</span>
+                            <span style="margin-left: 1rem;">HUMANIDADE:</span>
+                            <span id="implant-humanity-val" class="ph-value">100</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="char-footer">
+            <button id="save-char-btn" class="special-btn">SALVAR OPERATIVO</button>
+        </footer>
+    </section>
+
+    <!-- HACK MINIGAME MODAL -->
+    <div id="hack-modal" class="hack-modal" style="display:none;">
+        <div class="hack-content">
+            <h2 class="glitch" data-text="BREACH PROTOCOL">BREACH PROTOCOL</h2>
+            <div id="hack-difficulty" style="color:var(--yellow); font-size:0.8rem; margin-top:0.5rem; letter-spacing:2px;">DIFICULDADE</div>
+            <div id="hack-timer">60.00s</div>
+            <div class="hack-target">ALVO: <span id="hack-sequence-target"></span></div>
+            <div id="hack-grid" class="hack-grid"></div>
+        </div>
+    </div>
+
+    <!-- MATRIX RAIN OVERLAY -->
+    <canvas id="matrix-canvas" style="display:none;"></canvas>
+
+    <!-- GLITCH ERROR OVERLAY -->
+    <div id="glitch-error" class="glitch-error" style="display:none;">
+        <h1 class="glitch-text">ACCESS DENIED</h1>
+        <p class="glitch-sub">SYSTEM LOCKOUT INITIATED</p>
+    </div>
+
+    <script src="weapons-db.js"></script>
+    <script src="cyberware-db.js"></script>
+    <script src="script_v2.js?v=2"></script>
+</body>
+</html>
